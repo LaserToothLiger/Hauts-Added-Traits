@@ -1627,6 +1627,11 @@
 			  <li MayRequire="Hautarche.HautsDeepenedMemes">HVMI_EnslavedPrisoner_Know_HonorableIfMale_M</li>
 			  <li MayRequire="Hautarche.HautsDeepenedMemes">HVMI_SoldSlave_Know_HonorableIfMale_Mood_M</li>
 			  <li MayRequire="Hautarche.HautsDeepenedMemes">HVMI_EnslavedPrisoner_Know_HonorableIfMale_Mood_M</li>
+			  <li MayRequire="GarryFlowers.MoreSlaveryStuff">GarrFlowers_Slave</li>
+			  <li MayRequire="GarryFlowers.MoreSlaveryStuff">GarryFlowers_Slavery_Status_SlavesInColony</li>
+			  <li MayRequire="GarryFlowers.MoreSlaveryStuff">GarryFlowers_Slavery_Status_NoSlavesInColony</li>
+			  <li MayRequire="GarryFlowers.MoreSlaveryStuff">GarryFlowers_Slavery_Terror_SlavesInColony</li>
+			  <li MayRequire="GarryFlowers.MoreSlaveryStuff">GarryFlowers_Slavery_Terror_NoSlavesInColony</li>
 			</disallowedThoughts>
 		  </li>
 		</degreeDatas>
@@ -2107,7 +2112,7 @@
 		<degreeDatas>
 		  <li>
 			<label>twisted</label>
-			<description>{PAWN_nameDef} cares less about others and is prone to saying macabre, disturbing things when stressed to the breaking point. {PAWN_pronoun} is unperturbed by monsters and corpses, and has no issue with using either for sustenance or apparel. Ultimately, {PAWN_pronoun} feels restrained by {PAWN_possessive} humanity - and if {PAWN_pronoun} has an extreme mental break, {PAWN_pronoun} might just free {PAWN_objective}self from it.</description>
+			<description>{PAWN_nameDef} cares less about others and is prone to saying macabre, disturbing things when stressed. {PAWN_pronoun} is unperturbed by monsters, corpses, or their uses as sustenance or apparel. Ultimately, {PAWN_pronoun} feels restrained by {PAWN_possessive} humanity - and if {PAWN_pronoun} has a bad enough mental break, {PAWN_pronoun} might just free {PAWN_objective}self from it.</description>
 			<allowedMeditationFocusTypes><li>Morbid</li></allowedMeditationFocusTypes>
 			<statOffsets>
 			  <VAEI_SanityLossMultiplier MayRequire="VanillaExpanded.VAnomalyEInsanity">0.75</VAEI_SanityLossMultiplier>

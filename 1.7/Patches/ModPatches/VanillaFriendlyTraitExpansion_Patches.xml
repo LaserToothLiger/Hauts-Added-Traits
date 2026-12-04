@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Vanilla-Friendly Trait Expansion (Continued)</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<!--AZphobe and Animal Empathy, one person aint big enough for the two of em-->
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/TraitDef[defName="GMT_Animal_Friend"]/conflictingTraits</xpath>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>/Defs/TraitDef[defName="GMT_Animal_Friend"]</xpath>
+						<value>
+							<conflictingTraits>
+								<li>HVT_Agrizoophobe</li>
+							</conflictingTraits>
+						</value>
+					</nomatch>
+					<match Class="PatchOperationAdd">
+						<xpath>/Defs/TraitDef[defName="GMT_Animal_Friend"]/conflictingTraits</xpath>
+						<value>
+							<li>HVT_Agrizoophobe</li>
+						</value>
+					</match>
+				</li>
+				<!--you can't be good at telling stories AND boring as hell-->
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/TraitDef[defName="GMT_Boring"]/conflictingTraits</xpath>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>/Defs/TraitDef[defName="GMT_Boring"]</xpath>
+						<value>
+							<conflictingTraits>
+								<li>HVT_Conversationalist</li>
+							</conflictingTraits>
+						</value>
+					</nomatch>
+					<match Class="PatchOperationAdd">
+						<xpath>/Defs/TraitDef[defName="GMT_Boring"]/conflictingTraits</xpath>
+						<value>
+							<li>HVT_Conversationalist</li>
+						</value>
+					</match>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>

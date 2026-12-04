@@ -15,6 +15,7 @@ namespace HautsTraits
         }
         public MentalStateDef mentalState;
         public Dictionary<JobDef, float> triggeringJobs;
+        public int minTicksBetweenTriggers = 180000;
     }
     public class HediffComp_WhyAreYouRunning : HediffComp
     {
@@ -30,20 +31,31 @@ namespace HautsTraits
             base.CompPostTickInterval(ref severityAdjustment, delta);
             if (this.Pawn.IsHashIntervalTick(150, delta))
             {
+                if (this.minTimer > 0)
+                {
+                    this.minTimer -= 150;
+                }
                 Pawn p = this.Pawn;
-                if (p.Spawned && p.CurJobDef != null && !p.pather.Moving)
+                if (p.Spawned && this.minTimer <= 0 && p.CurJobDef != null && !p.pather.Moving)
                 {
                     if (!this.Props.triggeringJobs.NullOrEmpty() && this.Props.triggeringJobs.Keys.Contains(p.CurJobDef))
                     {
                         this.Props.triggeringJobs.TryGetValue(p.CurJobDef, out float chance);
                         if (Rand.MTBEventOccurs(chance, 60000f, 150f) && this.Props.mentalState.Worker.StateCanOccur(p))
                         {
+                            this.minTimer = this.Props.minTicksBetweenTriggers;
                             p.mindState.mentalStateHandler.TryStartMentalState(this.Props.mentalState, null, true, true, false, null, false, false, false);
                         }
                     }
                 }
             }
         }
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_Values.Look<int>(ref this.minTimer, "minTimer", -1, false);
+        }
+        public int minTimer = -1;
     }
     //repressed rage go berserk on taking damage sometimes
     public class Hediff_HulkSmash : HediffWithComps

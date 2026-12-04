@@ -422,11 +422,12 @@
 		<triggeringJobs>
 			<li><key>Meditate</key><value>0.2</value></li>
 			<li><key>Pray</key><value>0.2</value></li>
-			<li><key>Wait_Asleep</key><value>1</value></li>
-			<li><key>LayDown</key><value>1</value></li>
-			<li><key>LayDownResting</key><value>1</value></li>
-			<li><key>LayDownAwake</key><value>1</value></li>
+			<li><key>Wait_Asleep</key><value>2</value></li>
+			<li><key>LayDown</key><value>2</value></li>
+			<li><key>LayDownResting</key><value>2</value></li>
+			<li><key>LayDownAwake</key><value>2</value></li>
 		</triggeringJobs>
+		<minTicksBetweenTriggers>180000</minTicksBetweenTriggers>
 	  </li>
 	  <li Class="HautsFramework.HediffCompProperties_ForcedByOtherProperty">
 		<forcingTraits>

@@ -35,6 +35,11 @@
 			  <li MayRequire="Hautarche.HautsDeepenedMemes">HVMI_EnslavedPrisoner_Know_HonorableIfMale_M</li>
 			  <li MayRequire="Hautarche.HautsDeepenedMemes">HVMI_SoldSlave_Know_HonorableIfMale_Mood_M</li>
 			  <li MayRequire="Hautarche.HautsDeepenedMemes">HVMI_EnslavedPrisoner_Know_HonorableIfMale_Mood_M</li>
+			  <li MayRequire="GarryFlowers.MoreSlaveryStuff">GarrFlowers_Slave</li>
+			  <li MayRequire="GarryFlowers.MoreSlaveryStuff">GarryFlowers_Slavery_Status_SlavesInColony</li>
+			  <li MayRequire="GarryFlowers.MoreSlaveryStuff">GarryFlowers_Slavery_Status_NoSlavesInColony</li>
+			  <li MayRequire="GarryFlowers.MoreSlaveryStuff">GarryFlowers_Slavery_Terror_SlavesInColony</li>
+			  <li MayRequire="GarryFlowers.MoreSlaveryStuff">GarryFlowers_Slavery_Terror_NoSlavesInColony</li>
 			</disallowedThoughts>
 		  </li>
 		</degreeDatas>

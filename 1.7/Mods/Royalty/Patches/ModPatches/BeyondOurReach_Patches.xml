@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>Beyond Our Reach :: Redux</li>
+		</mods>
+		<match Class="PatchOperationAdd"><!--single-target instant kill and mind control don't work on woke pawns, but anything else does-->
+			<xpath>/Defs/AbilityDef[defName="BOR_DarkKill" or defName="BOR_DarkThrall"]/comps</xpath>
+			<value>
+				<li Class="HautsTraitsRoyalty.CompProperties_AbilityCantTargetWoke">
+					<compClass>HautsTraitsRoyalty.CompAbilityEffect_CantTargetWoke</compClass>
+				</li>
+			</value>
+		</match>
+	</Operation>
+</Patch>
