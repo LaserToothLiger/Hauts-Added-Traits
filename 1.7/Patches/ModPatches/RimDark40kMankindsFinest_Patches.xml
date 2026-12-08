@@ -8,7 +8,7 @@
 			<operations>
 				<!--you can get certain Ranks from more genes or traits-->
 				<li Class="PatchOperationAdd">
-					<xpath>/Defs/Genes40k.ChapterRankDef[defName="BEWH_AstartesRankVanguard"]/requiredTraitsOneAmong</xpath>
+					<xpath>/Defs/Genes40k.ChapterRankDef[defName="BEWH_AstartesRankVanguard"]/requirements/li[@Class="Core40k.PawnRequirement_Traits"]/traits</xpath>
 					<value>
 						<HVT_Hotfoot />
 					</value>
@@ -18,7 +18,7 @@
 						<li>Royalty</li>
 					</mods>
 					<match Class="PatchOperationAdd">
-						<xpath>/Defs/Genes40k.ChapterRankDef[defName="BEWH_AstartesRankAcolytum"]/requiredGenesOneAmong</xpath>
+						<xpath>/Defs/Genes40k.ChapterRankDef[defName="BEWH_AstartesRankAcolytum"]/requirements/li[@Class="Core40k.PawnRequirement_Genes"]/genes</xpath>
 						<value>
 							<li>HVT_AAugurGene</li>
 							<li>HVT_AChanshiGene</li>

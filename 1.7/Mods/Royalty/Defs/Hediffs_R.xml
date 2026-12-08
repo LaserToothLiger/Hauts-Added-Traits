@@ -316,6 +316,7 @@
 		<statFactors>
 		  <Hauts_PsychicDamageFactor>0.9</Hauts_PsychicDamageFactor>
 		  <Hauts_SkipDamageFactor>0.75</Hauts_SkipDamageFactor>
+		  <BOR_MeditationStrength MayRequire="bambaryla.bor.redux">1.5</BOR_MeditationStrength>
 		</statFactors>
 		<statOffsets>
 		  <ArmorRating_Qi MayRequire="Aranmaho.Xianxia">0.15</ArmorRating_Qi>
