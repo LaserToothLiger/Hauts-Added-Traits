@@ -126,6 +126,8 @@ namespace HautsTraits
         public static HediffDef HVT_RadThinkerBuff;
         [MayRequireBiotech]
         public static HediffDef HVT_DoubleGrowthMoments;
+        [MayRequireRoyalty]
+        public static HediffDef HVT_BluejayVisualFeedback;
 
         public static ThingDef Hauts_SabotageIED_HighExplosive;
         public static ThingDef Hauts_SabotageIED_AntigrainWarhead;

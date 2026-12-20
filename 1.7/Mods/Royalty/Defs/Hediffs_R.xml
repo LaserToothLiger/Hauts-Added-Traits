@@ -1405,42 +1405,10 @@
       </li>
     </stages>
     <comps>
-      <li Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver">
-        <verbs>
-			<li>
-			  <verbClass>HautsFramework.Verb_MeleeShot</verbClass>
-			  <label>psychic attack rush</label>
-			  <hasStandardCommand>false</hasStandardCommand>
-			  <defaultProjectile>PsychicBluejayProjectile</defaultProjectile>
-			  <warmupTime>0.2</warmupTime>
-			  <range>5</range>
-			  <burstShotCount>2</burstShotCount>
-			  <ticksBetweenBurstShots>3</ticksBetweenBurstShots>
-			  <muzzleFlashScale>0.1</muzzleFlashScale>
-			  <commandIcon>UI/Abilities/Neuroquake</commandIcon>
-			</li>
-		</verbs>
-		<verbProps>
-			<li>
-			  <label>psychic attack rush</label>
-			  <canBeToggled>true</canBeToggled>
-			  <!--<separateToggle>true</separateToggle>
-			  <toggleLabel>enable transcendent attack rush</toggleLabel>-->
-			  <comps>
-              <li Class="MVCF.VerbComps.VerbCompProperties_Turret">
-                <compClass>MVCF.VerbComps.VerbComp_Turret</compClass>
-					<invisible>true</invisible>
-					<uniqueTargets>false</uniqueTargets>
-              </li>
-              <li Class="HautsTraitsRoyalty.VerbCompProperties_StandPower">
-                <compClass>HautsTraitsRoyalty.VerbComp_StandPower</compClass>
-					<hediff>HVT_BluejayVisualFeedback</hediff>
-					<text>ORA</text>
-              </li>
-            </comps>
-			  <description>An unseen presence attacks those near the user of this power.</description>
-			</li>
-		</verbProps>
+      <li Class="HautsFramework.HediffCompProperties_Turret">
+        <turretDef>HVT_SutandoPowah</turretDef>
+        <angleOffset>-90</angleOffset>
+		<displayDefaultGizmos>false</displayDefaultGizmos>
       </li>
 	  <li Class="HautsFramework.HediffCompProperties_ForcedByOtherProperty">
 		<forcingTraits>
@@ -1452,6 +1420,7 @@
   <HediffDef ParentName="HVT_TraitHediffBase">
     <defName>HVT_BluejayVisualFeedback</defName>
     <label>bluejay power</label>
+	<labelNoun>ORA</labelNoun>
     <description>stardustcrusaders.wav</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.53, 0.53, 0.7)</defaultLabelColor>
@@ -2381,63 +2350,6 @@
       </li>
     </stages>
   </HediffDef>
-  <HediffDef ParentName="HVT_TraitHediffBase">
-    <defName>HVT_THediffFulmar</defName>
-    <label>transcendent fulmar</label>
-    <description>Tribal folklorists invoke the fulmar's ability to lob oily chunks of stomach acid to describe psychics with the ability to hurl arcing projectiles of energy.</description>
-    <hediffClass>HediffWithComps</hediffClass>
-    <defaultLabelColor>(0.0, 0.44, 0.9)</defaultLabelColor>
-    <stages>
-      <li>
-		<becomeVisible>false</becomeVisible>
-      </li>
-    </stages>
-    <comps>
-      <li Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver">
-        <verbs>
-			<li>
-			  <verbClass>Verb_Shoot</verbClass>
-			  <label>psychic siege blast</label>
-			  <hasStandardCommand>true</hasStandardCommand>
-			  <defaultProjectile>HVT_PsychicFulmarProjectile</defaultProjectile>
-			  <warmupTime>21</warmupTime>
-			  <forcedMissRadius>3</forcedMissRadius>
-			  <ai_AvoidFriendlyFireRadius>3</ai_AvoidFriendlyFireRadius>
-			  <minRange>29.9</minRange>
-			  <range>500</range>
-			  <burstShotCount>1</burstShotCount>
-			  <soundCast>Mortar_LaunchA</soundCast>
-			  <soundCastTail>GunTail_Light</soundCastTail>
-			  <muzzleFlashScale>16</muzzleFlashScale>
-			  <requireLineOfSight>false</requireLineOfSight>
-			  <targetParams>
-				<canTargetLocations>true</canTargetLocations>
-			  </targetParams>
-			  <commandIcon>PsychicTraits/Attacks/HVT_PkSting</commandIcon>
-			</li>
-		</verbs>
-		<verbProps>
-			<li>
-			  <label>psychic siege blast</label>
-			  <canBeToggled>true</canBeToggled>
-			  <comps>
-              <li Class="MVCF.VerbComps.VerbCompProperties_Turret">
-                <compClass>MVCF.VerbComps.VerbComp_Turret</compClass>
-					<invisible>true</invisible>
-					<uniqueTargets>true</uniqueTargets>
-              </li>
-            </comps>
-			  <description>Fires an arcing energy orb that explodes on impact.</description>
-			</li>
-		</verbProps>
-      </li>
-	  <li Class="HautsFramework.HediffCompProperties_ForcedByOtherProperty">
-		<forcingTraits>
-			<li>HVT_TTraitFulmar</li>
-		</forcingTraits>
-	  </li>
-    </comps>
-  </HediffDef>
   <!--G-->
   <HediffDef ParentName="HVT_TraitHediffBase">
     <defName>HVT_THediffGnat0</defName>
@@ -2687,7 +2599,7 @@
     <defName>HVT_THediffHornet</defName>
     <label>transcendent hornet</label>
     <description>Tribal folklorists invoke the many painful stings of a hornet swarm to describe psychics surrounded by orbs of energy which assail their foes.</description>
-    <hediffClass>HautsTraitsRoyalty.Hediff_HornetSting</hediffClass>
+    <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.0, 0.44, 0.9)</defaultLabelColor>
     <stages>
       <li>
@@ -2695,38 +2607,14 @@
       </li>
     </stages>
     <comps>
-      <li Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver">
-        <verbs>
-			<li>
-			  <verbClass>HautsTraitsRoyalty.Verb_Shoot_NeuralHeatAmmo</verbClass>
-			  <label>psychic blast</label>
-			  <hasStandardCommand>true</hasStandardCommand>
-			  <defaultProjectile>HVT_PsychicHornetProjectile</defaultProjectile>
-			  <warmupTime>1</warmupTime>
-			  <range>10</range>
-			  <!--<rangeStat>PsychicSensitivity</rangeStat> tragically this does not work on certain verbs, any derivative of shoot included.-->
-			  <burstShotCount>1</burstShotCount>
-			  <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
-			  <muzzleFlashScale>2</muzzleFlashScale>
-			  <soundCast>Shot_ChargeRifle</soundCast>
-			  <soundCastTail>GunTail_Medium</soundCastTail>
-			  <commandIcon>PsychicTraits/Attacks/HVT_PkSting</commandIcon>
-			</li>
-		</verbs>
-		<verbProps>
-			<li>
-			  <label>psychic blast</label>
-			  <canBeToggled>true</canBeToggled>
-			  <comps>
-				  <li Class="MVCF.VerbComps.VerbCompProperties_Turret">
-					<compClass>MVCF.VerbComps.VerbComp_Turret</compClass>
-						<invisible>true</invisible>
-						<uniqueTargets>true</uniqueTargets>
-				  </li>
-			  </comps>
-			  <description>Fires an energy orb that explodes on impact. Requires at least 1 neural heat. Range scales with psychic sensitivity.</description>
-			</li>
-		</verbProps>
+      <li Class="HautsFramework.HediffCompProperties_Turret">
+        <turretDef>HVT_HornetStinger</turretDef>
+        <angleOffset>-90</angleOffset>
+		<displayDefaultGizmos>false</displayDefaultGizmos>
+		<canSetForcedTarget>true</canSetForcedTarget>
+		<forcedTargetIcon>PsychicTraits/Attacks/HVT_PkSting</forcedTargetIcon>
+		<forcedTargetLabelOverride>Neural heat blast</forcedTargetLabelOverride>
+		<forcedTargetTextOverride>Specify a target for the transcendent hornet's neural heat blasts.</forcedTargetTextOverride>
       </li>
 	  <li Class="HautsFramework.HediffCompProperties_ForcedByOtherProperty">
 		<forcingTraits>
@@ -6762,51 +6650,6 @@
 	  </li>
 	</comps>
   </HediffDef>
-  <!--Y-->
-  <HediffDef ParentName="HVT_TraitHediffBase">
-    <defName>HVT_THediffYellowjacket</defName>
-    <label>transcendent yellowjacket</label>
-    <description>Tribal folklorists invoke the many painful stings of an enraged yellowjacket to describe psychics who can harm foes with mere thought.</description>
-    <hediffClass>HautsTraitsRoyalty.Hediff_HornetSting</hediffClass>
-    <defaultLabelColor>(0.0, 0.44, 0.9)</defaultLabelColor>
-    <stages>
-      <li>
-		<becomeVisible>false</becomeVisible>
-      </li>
-    </stages>
-    <comps>
-      <li Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver">
-        <verbs>
-			<li>
-			  <verbClass>Verb_Shoot</verbClass>
-			  <label>psychic barb</label>
-			  <hasStandardCommand>true</hasStandardCommand>
-			  <defaultProjectile>HVT_PsychicYellowjacketProjectile</defaultProjectile>
-			  <warmupTime>1</warmupTime>
-			  <range>29.9</range>
-			  <burstShotCount>1</burstShotCount>
-			  <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
-			  <muzzleFlashScale>2</muzzleFlashScale>
-			  <soundCast>Shot_ChargeRifle</soundCast>
-			  <soundCastTail>GunTail_Medium</soundCastTail>
-			  <commandIcon>PsychicTraits/Attacks/HVT_PkSting</commandIcon>
-			</li>
-		</verbs>
-		<verbProps>
-			<li>
-			  <label>psychic barb</label>
-			  <canBeToggled>true</canBeToggled>
-			  <description>Fires a long-ranged psychic barb with heavy armor penetration. Range scales with psychic sensitivity.</description>
-			</li>
-		</verbProps>
-      </li>
-	  <li Class="HautsFramework.HediffCompProperties_ForcedByOtherProperty">
-		<forcingTraits>
-			<li>HVT_TTraitYellowjacket</li>
-		</forcingTraits>
-	  </li>
-    </comps>
-  </HediffDef>
   <!--Mythic-->
   <HediffDef ParentName="HVT_TraitHediffBase">
     <defName>HVT_DragonsHoard</defName>
@@ -7302,6 +7145,7 @@
 		  <InjuryHealingFactor>10</InjuryHealingFactor>
 		  <Hauts_PsyfocusRegenRate>24</Hauts_PsyfocusRegenRate>
 		  <StaggerDurationFactor>0</StaggerDurationFactor>
+		  <Suppressability MayRequire="CETeam.CombatExtended">0</Suppressability>
 		</statFactors>
 	  </li>
     </stages>
@@ -7335,6 +7179,7 @@
 		</statOffsets>
 		<statFactors>
 		  <IncomingDamageFactor>0.01</IncomingDamageFactor>
+		  <Suppressability MayRequire="CETeam.CombatExtended">0</Suppressability>
 		</statFactors>
 		<capMods>
           <li>
@@ -7357,35 +7202,14 @@
 		<mote>HVT_DocPhosph</mote>
 		<scale>1</scale>
 	  </li>
-      <li Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver">
-        <verbs>
-			<li>
-			  <verbClass>Verb_Shoot</verbClass>
-			  <label>erasure blast</label>
-			  <hasStandardCommand>true</hasStandardCommand>
-			  <defaultProjectile>HVT_ZizBlastProjectile</defaultProjectile>
-			  <warmupTime>0.2</warmupTime>
-			  <range>28</range>
-			  <burstShotCount>4</burstShotCount>
-			  <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
-			  <muzzleFlashScale>2</muzzleFlashScale>
-			  <commandIcon>PsychicTraits/Attacks/HVT_PkSting</commandIcon>
-			</li>
-		</verbs>
-		<verbProps>
-			<li>
-			  <label>erasure blast</label>
-			  <canBeToggled>true</canBeToggled>
-			  <comps>
-              <li Class="MVCF.VerbComps.VerbCompProperties_Turret">
-                <compClass>MVCF.VerbComps.VerbComp_Turret</compClass>
-					<invisible>true</invisible>
-					<uniqueTargets>true</uniqueTargets>
-              </li>
-            </comps>
-			  <description>Fires an energy orb that unravels space around it on impact.</description>
-			</li>
-		</verbProps>
+      <li Class="HautsFramework.HediffCompProperties_Turret">
+        <turretDef>HVT_ZizBlaster</turretDef>
+        <angleOffset>-90</angleOffset>
+		<displayDefaultGizmos>false</displayDefaultGizmos>
+		<canSetForcedTarget>true</canSetForcedTarget>
+		<forcedTargetIcon>PsychicTraits/Attacks/HVT_PkSting</forcedTargetIcon>
+		<forcedTargetLabelOverride>Erasure blast</forcedTargetLabelOverride>
+		<forcedTargetTextOverride>Specify a target for the transcendent ziz' erasure blasts.</forcedTargetTextOverride>
       </li>
 	  <li Class="HediffCompProperties_SeverityPerDay">
 		<severityPerDay>-24</severityPerDay>

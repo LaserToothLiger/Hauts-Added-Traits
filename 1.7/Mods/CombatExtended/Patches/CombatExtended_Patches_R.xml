@@ -280,24 +280,23 @@
 						<ArmorRating_Blunt>3.1</ArmorRating_Blunt>
 					</value>
 				</li>
-				<li Class="PatchOperationReplace">
-					<xpath>/Defs/HediffDef[defName="HVT_THediffBluejay"]/comps/li[@Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver"]/verbs</xpath>
-					<value>
-						<verbs>
-							<li Class="CombatExtended.VerbPropertiesCE">
-								<verbClass>CombatExtended.Verb_ShootCE</verbClass>
-								<label>psychic attack rush</label>
-								<hasStandardCommand>false</hasStandardCommand>
-								<defaultProjectile>PsychicBluejayProjectile_CE</defaultProjectile>
-								<warmupTime>0.2</warmupTime>
-								<range>6</range>
-								<burstShotCount>2</burstShotCount>
-								<ticksBetweenBurstShots>3</ticksBetweenBurstShots>
-								<muzzleFlashScale>0.1</muzzleFlashScale>
-							  <commandIcon>UI/Abilities/Neuroquake</commandIcon>
-							</li>
-						</verbs>
-					</value>
+				<li Class="CombatExtended.PatchOperationMakeGunCECompatible">
+					<defName>HVT_SutandoPowah</defName>
+					<statBases>
+						<SightsEfficiency>1</SightsEfficiency>
+						<ShotSpread>0</ShotSpread>
+						<SwayFactor>0</SwayFactor>
+						<Bulk>0</Bulk>
+					</statBases>
+					<Properties>
+						<verbClass>HautsTraits_CombatExtended.Verb_Shoot_Bluejay_CE</verbClass>
+						<hasStandardCommand>false</hasStandardCommand>
+						<defaultProjectile>PsychicBluejayProjectile_CE</defaultProjectile>
+						<range>6</range>
+						<burstShotCount>2</burstShotCount>
+						<ticksBetweenBurstShots>3</ticksBetweenBurstShots>
+						<!--<defaultCooldownTime>2.2</defaultCooldownTime>-->
+					</Properties>
 				</li>
 				<!--Diabolus-->
 				<li Class="PatchOperationReplace">
@@ -322,47 +321,51 @@
 				</li>
 				<!--Fulmar-->
 				<li Class="PatchOperationReplace">
-					<xpath>/Defs/HediffDef[defName="HVT_THediffFulmar"]/comps/li[@Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver"]/verbs/li/minRange</xpath>
+					<xpath>/Defs/AbilityDef[defName="HVT_FulmarMortar"]/verbProperties/minRange</xpath>
 					<value>
 						<minRange>32</minRange>
 					</value>
 				</li>
 				<li Class="PatchOperationReplace">
-					<xpath>/Defs/HediffDef[defName="HVT_THediffFulmar"]/comps/li[@Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver"]/verbs/li/range</xpath>
+					<xpath>/Defs/AbilityDef[defName="HVT_FulmarMortar"]/verbProperties/range</xpath>
 					<value>
 						<range>700</range>
 					</value>
 				</li>
 				<li Class="PatchOperationReplace">
-					<xpath>/Defs/HediffDef[defName="HVT_THediffFulmar"]/comps/li[@Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver"]/verbs/li/warmupTime</xpath>
+					<xpath>/Defs/AbilityDef[defName="HVT_FulmarMortar"]/cooldownTicksRange</xpath>
 					<value>
-						<warmupTime>20</warmupTime>
+						<cooldownTicksRange>1680</cooldownTicksRange>
 					</value>
 				</li>
 				<li Class="PatchOperationReplace">
-					<xpath>/Defs/HediffDef[defName="HVT_THediffFulmar"]/comps/li[@Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver"]/verbs/li/defaultProjectile</xpath>
+					<xpath>/Defs/AbilityDef[defName="HVT_FulmarMortar"]/comps/li[@Class="CompProperties_AbilityLaunchProjectile"]/projectileDef</xpath>
 					<value>
-						<defaultProjectile>HVT_PsychicFulmarProjectile_CE</defaultProjectile>
+						<projectileDef>HVT_PsychicFulmarProjectile_CE</projectileDef>
 					</value>
 				</li>
 				<!--Hornet-->
 				<li Class="PatchOperationReplace">
-					<xpath>/Defs/HediffDef[defName="HVT_THediffHornet"]/comps/li[@Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver"]/verbs</xpath>
+					<xpath>Defs/ThingDef[defName="HVT_HornetStinger"]/verbs</xpath>
 					<value>
 						<verbs>
 							<li Class="CombatExtended.VerbPropertiesCE">
+								<recoilAmount>0</recoilAmount>
 								<verbClass>HautsTraits_CombatExtended.Verb_Shoot_NeuralHeatAmmo_CE</verbClass>
-								<label>psychic blast</label>
 								<hasStandardCommand>true</hasStandardCommand>
+								<commandIcon>PsychicTraits/Attacks/HVT_PkSting</commandIcon>
 								<defaultProjectile>HVT_PsychicHornetProjectile_CE</defaultProjectile>
-								<warmupTime>1</warmupTime>
+								<defaultCooldownTime>1</defaultCooldownTime>
 								<range>14</range>
 								<burstShotCount>1</burstShotCount>
 								<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
-								<muzzleFlashScale>2</muzzleFlashScale>
 								<soundCast>Shot_ChargeRifle</soundCast>
 								<soundCastTail>GunTail_Medium</soundCastTail>
-							  <commandIcon>PsychicTraits/Attacks/HVT_PkSting</commandIcon>
+								<muzzleFlashScale>2</muzzleFlashScale>
+								<targetParams>
+									<canTargetPawns>true</canTargetPawns>
+									<canTargetLocations>true</canTargetLocations>
+								</targetParams>
 							</li>
 						</verbs>
 					</value>
@@ -695,24 +698,20 @@
 				</li>
 				<!--Yellowjacket-->
 				<li Class="PatchOperationReplace">
-					<xpath>/Defs/HediffDef[defName="HVT_THediffYellowjacket"]/comps/li[@Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver"]/verbs</xpath>
+					<xpath>Defs/AbilityDef[defName="HVT_YellowjacketShot"]/verbProperties</xpath>
 					<value>
-						<verbs>
-							<li Class="CombatExtended.VerbPropertiesCE">
-								<verbClass>CombatExtended.Verb_ShootCE</verbClass>
-								<label>psychic barb</label>
-								<hasStandardCommand>true</hasStandardCommand>
-								<defaultProjectile>HVT_PsychicYellowjacketProjectile_CE</defaultProjectile>
-								<warmupTime>1</warmupTime>
-								<range>50</range>
-								<burstShotCount>1</burstShotCount>
-								<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
-								<muzzleFlashScale>2</muzzleFlashScale>
-								<soundCast>Shot_ChargeRifle</soundCast>
-								<soundCastTail>GunTail_Medium</soundCastTail>
-							  <commandIcon>PsychicTraits/Attacks/HVT_PkSting</commandIcon>
-							</li>
-						</verbs>
+						<verbProperties Class="CombatExtended.VerbPropertiesCE">
+							<verbClass>HautsTraits_CombatExtended.Verb_AbilityShoot_PsySensRange_CE</verbClass>
+							<defaultProjectile>HVT_PsychicYellowjacketProjectile_CE</defaultProjectile>
+							<range>50</range>
+							<warmupTime>1</warmupTime>
+							<soundCast>Shot_ChargeRifle</soundCast>
+							<soundCastTail>GunTail_Medium</soundCastTail>
+							<muzzleFlashScale>2</muzzleFlashScale>
+							<ai_IsWeapon>true</ai_IsWeapon>
+							<ejectsCasings>false</ejectsCasings>
+							<defaultCooldownTime>1</defaultCooldownTime>
+						</verbProperties>
 					</value>
 				</li>
 				<!--Egregore-->
@@ -777,20 +776,26 @@
 					</value>
 				</li>
 				<li Class="PatchOperationReplace">
-					<xpath>/Defs/HediffDef[defName="HVT_ZizBuff"]/comps/li[@Class="MVCF.Comps.HediffCompProperties_ExtendedVerbGiver"]/verbs</xpath>
+					<xpath>Defs/ThingDef[defName="HVT_ZizBlaster"]/verbs</xpath>
 					<value>
 						<verbs>
 							<li Class="CombatExtended.VerbPropertiesCE">
+								<recoilAmount>0</recoilAmount>
 								<verbClass>CombatExtended.Verb_ShootCE</verbClass>
-								<label>erasure blast</label>
 								<hasStandardCommand>true</hasStandardCommand>
+								<commandIcon>PsychicTraits/Attacks/HVT_PkSting</commandIcon>
 								<defaultProjectile>HVT_ZizBlastProjectile_CE</defaultProjectile>
-								<warmupTime>0.2</warmupTime>
+								<defaultCooldownTime>0.2</defaultCooldownTime>
 								<range>40</range>
 								<burstShotCount>4</burstShotCount>
 								<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+								<soundCast>Shot_ChargeRifle</soundCast>
+								<soundCastTail>GunTail_Medium</soundCastTail>
 								<muzzleFlashScale>2</muzzleFlashScale>
-							  <commandIcon>PsychicTraits/Attacks/HVT_PkSting</commandIcon>
+								<targetParams>
+									<canTargetPawns>true</canTargetPawns>
+									<canTargetLocations>true</canTargetLocations>
+								</targetParams>
 							</li>
 						</verbs>
 					</value>

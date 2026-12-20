@@ -1496,12 +1496,11 @@
 		</requiredWorkTags>
         <modExtensions>
             <li Class="HautsFramework.TraitGrantedStuff">
-				<grantedHediffs>
+				<grantedAbilities>
 					<li>
-						<key>0</key><value><li>HVT_THediffFulmar</li></value>
+						<key>0</key><value><li>HVT_FulmarMortar</li></value>
 					</li>
-				</grantedHediffs>
-				<hediffsToBrain>false</hediffsToBrain>
+				</grantedAbilities>
             </li>
             <li Class="HautsTraits.SuperPsychicTrait"><descKey>HVT_TransFulmar</descKey><descKeyFantasy>HVT_TransFulmarFantasy</descKeyFantasy><category>Transcendence</category></li>
         </modExtensions>
@@ -3595,12 +3594,11 @@
 		<requiredWorkTags><li>Violent</li></requiredWorkTags>
         <modExtensions>
             <li Class="HautsFramework.TraitGrantedStuff">
-				<grantedHediffs>
+				<grantedAbilities>
 					<li>
-						<key>0</key><value><li>HVT_THediffYellowjacket</li></value>
+						<key>0</key><value><li>HVT_YellowjacketShot</li></value>
 					</li>
-				</grantedHediffs>
-				<hediffsToBrain>false</hediffsToBrain>
+				</grantedAbilities>
             </li>
             <li Class="HautsTraits.SuperPsychicTrait"><descKey>HVT_TransYellowjacket</descKey><descKeyFantasy>HVT_TransYellowjacketFantasy</descKeyFantasy><category>Transcendence</category></li>
         </modExtensions>

@@ -100,6 +100,66 @@
     </comps>
   </AbilityDef>
   <AbilityDef>
+    <defName>HVT_FulmarMortar</defName>
+    <label>psychic siege blast</label>
+    <description>Launch an energized soliton that arcs towards the target point like a mortar shot, exploding when it lands for severe damage.</description>
+    <iconPath>PsychicTraits/Attacks/HVT_PkSting</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <aiCanUse>true</aiCanUse>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+	  <forcedMissRadius>3</forcedMissRadius>
+	  <ai_AvoidFriendlyFireRadius>3</ai_AvoidFriendlyFireRadius>
+	  <minRange>29.9</minRange>
+      <range>500</range>
+      <warmupTime>0.2</warmupTime>
+      <soundCast>Mortar_LaunchA</soundCast>
+	  <soundCastTail>GunTail_Light</soundCastTail>
+	  <requireLineOfSight>false</requireLineOfSight>
+	  <targetParams>
+		<canTargetLocations>true</canTargetLocations>
+	  </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityLaunchProjectile">
+        <projectileDef>HVT_PsychicFulmarProjectile</projectileDef>
+      </li>
+      <li Class="HautsFramework.CompProperties_AbilityForcedByOtherProperty">
+        <compClass>HautsFramework.CompAbilityEffect_ForcedByOtherProperty</compClass>
+		<forcingTraits>
+			<li>HVT_TTraitFulmar</li>
+		</forcingTraits>
+      </li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef>
+    <defName>HVT_YellowjacketShot</defName>
+    <label>psychic barb</label>
+    <description>Fire a long-ranged projectile of unstable energy with heavy armor penetration. Range scales with psychic sensitivity.\n\nAfter using this ability once, the caster will automatically use it the way they would an equipped ranged weapon.</description>
+    <iconPath>PsychicTraits/Attacks/HVT_PkSting</iconPath>
+    <aiCanUse>true</aiCanUse>
+    <cooldownTicksRange>1</cooldownTicksRange>
+    <writeCombatLog>True</writeCombatLog>
+    <verbProperties>
+      <verbClass>HautsTraitsRoyalty.Verb_AbilityShoot_PsySensRange</verbClass>
+      <warmupTime>1</warmupTime>
+      <ai_IsWeapon>true</ai_IsWeapon>
+      <range>29.9</range>
+      <soundCast>Shot_ChargeRifle</soundCast>
+	  <soundCastTail>GunTail_Medium</soundCastTail>
+      <muzzleFlashScale>2</muzzleFlashScale>
+      <defaultProjectile>HVT_PsychicYellowjacketProjectile</defaultProjectile>
+    </verbProperties>
+    <comps>
+      <li Class="HautsFramework.CompProperties_AbilityForcedByOtherProperty">
+        <compClass>HautsFramework.CompAbilityEffect_ForcedByOtherProperty</compClass>
+		<forcingTraits>
+			<li>HVT_TTraitYellowjacket</li>
+		</forcingTraits>
+      </li>
+    </comps>
+  </AbilityDef>
+  <AbilityDef>
     <defName>HVT_ErinysAbility</defName>
     <label>psychic censure</label>
     <description>The caster erects a dam that cuts the victim off from the psychic field. The dam can only be brought down if the victim spends at least a full day meditating or attains a new psylink level. A second application will kill the victim, but if the victim was a psycaster, the cooldown will be lengthened based on their psylink level (to a max of 1 quadrum). Psycasters killed by this ability drop a random number of their psylinks.\n\nThis ability can't kill awakened psychics. Its cooldown lengthens by an order of magnitude per the victim's psylink level, to a max of 1 quadrum.</description>

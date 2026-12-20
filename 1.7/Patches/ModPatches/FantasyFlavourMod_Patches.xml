@@ -1491,7 +1491,19 @@
 									<label>spirit of the ziz</label>
 								</value>
 							</li>
-							<!--abilities-->
+							<!--abilities and attacks-->
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/ThingDef[defName = "PsychicBluejayProjectile"]/label</xpath>
+								<value>
+									<label>spirit attack rush</label>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/DamageDef[defName = "Hauts_PsychicAttackRush"]/label</xpath>
+								<value>
+									<label>spirit attack rush</label>
+								</value>
+							</li>
 							<li Class="PatchOperationReplace">
 								<xpath>Defs/AbilityDef[defName = "HVT_FodiatorLeap"]/label</xpath>
 								<value>
@@ -1502,6 +1514,84 @@
 								<xpath>Defs/AbilityDef[defName = "HVT_FodiatorLeap"]/description</xpath>
 								<value>
 									<description>Sends the caster hurtling into the air and ensures a safe landing at a distant location.</description>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/DamageDef[defName = "Hauts_PsychicBlast"]/label</xpath>
+								<value>
+									<label>arcane blast</label>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/ThingDef[defName = "HVT_PsychicFulmarProjectile"]/label</xpath>
+								<value>
+									<label>arcane siege blast</label>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/AbilityDef[defName = "HVT_FulmarMortar"]/label</xpath>
+								<value>
+									<label>arcane siege blast</label>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/AbilityDef[defName = "HVT_FulmarMortar"]/description</xpath>
+								<value>
+									<description>Launch a spell orb that arcs towards the target point like a stone thrown from a catapult, exploding when it lands for severe damage.</description>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/ThingDef[defName = "HVT_PsychicHornetProjectile"]/label</xpath>
+								<value>
+									<label>arcane blast projectile</label>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/ThingDef[defName = "HVT_HornetStinger"]/label</xpath>
+								<value>
+									<label>arcane load blast</label>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/ThingDef[defName = "HVT_HornetStinger"]/description</xpath>
+								<value>
+									<description>Launches a magical orb that explodes on impact. Requires at least 1 arcane load. Range scales with magic sensitivity.</description>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/HediffDef[defName = "HVT_THediffHornet"]/comps/li[@Class="HautsFramework.HediffCompProperties_Turret"]/forcedTargetLabelOverride</xpath>
+								<value>
+									<forcedTargetLabelOverride>Arcane load blast</forcedTargetLabelOverride>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/HediffDef[defName = "HVT_THediffHornet"]/comps/li[@Class="HautsFramework.HediffCompProperties_Turret"]/forcedTargetTextOverride</xpath>
+								<value>
+									<forcedTargetTextOverride>Specify a target for the transcendent hornet's arcane load blasts.</forcedTargetTextOverride>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/ThingDef[defName = "HVT_PsychicYellowjacketProjectile"]/label</xpath>
+								<value>
+									<label>arcane barb</label>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/DamageDef[defName = "Hauts_PsychicBolt"]/label</xpath>
+								<value>
+									<label>arcane barb</label>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/AbilityDef[defName = "HVT_YellowjacketShot"]/label</xpath>
+								<value>
+									<label>arcane barb</label>
+								</value>
+							</li>
+							<li Class="PatchOperationReplace">
+								<xpath>Defs/AbilityDef[defName = "HVT_YellowjacketShot"]/description</xpath>
+								<value>
+									<description>Fire a long-ranged projectile of force magic with heavy armor penetration. Range scales with magic sensitivity.\n\nAfter using this ability once, the caster will automatically use it the way they would an equipped ranged weapon.</description>
 								</value>
 							</li>
 							<li Class="PatchOperationReplace">

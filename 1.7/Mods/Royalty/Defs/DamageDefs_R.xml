@@ -2,8 +2,8 @@
 <Defs>
 	<MVCF.ModDef>
 		<defName>Hauts_HVT_MVCF</defName>
-		<label>Kylian said this shouldn't be empty</label>
-		<description> but also that it otherwise doesn't matter what's put in here</description>
+		<label>So even though this doesn't get used directly in any way...</label>
+		<description>...having MVCF active allows the Yellowjacket ability to automatically keep firing while there are enemies in range. I got a headache trying to read the convoluted cavalcade of logic that makes this happen, so I don't know how to replicate it w/o MVCF yet.</description>
 		<ActivateFeatures>
 			<li>Drawing</li>
 			<li>HediffVerbs</li>
@@ -50,6 +50,33 @@
   </DamageDef>
 	
   <!--bluejay-->
+  <ThingDef ParentName="BaseWeaponTurret">
+	<defName>HVT_SutandoPowah</defName>
+	<label>fighting spirit</label>
+	<description>So, it's the same type of Stand as Star Platinum.\n\n(Za Warudo not included)</description>
+	<tradeability>None</tradeability>
+	<destroyOnDrop>true</destroyOnDrop>
+	<graphicData>
+	  <texPath>Things/Ethereal/Tornado</texPath>
+	  <graphicClass>Graphic_Single</graphicClass>
+	</graphicData>
+	<statBases>
+	  <Mass>0.01</Mass>
+	  <AccuracyTouch>0.9</AccuracyTouch>
+	  <AccuracyShort>0.8</AccuracyShort>
+	  <AccuracyMedium>0.7</AccuracyMedium>
+	  <AccuracyLong>0.6</AccuracyLong>
+	</statBases>
+	<verbs>
+	  <li>
+		<verbClass>HautsTraitsRoyalty.Verb_MeleeShot_Bluejay</verbClass>
+		<defaultProjectile>PsychicBluejayProjectile</defaultProjectile>
+		<range>5</range>
+		<burstShotCount>2</burstShotCount>
+		<ticksBetweenBurstShots>3</ticksBetweenBurstShots>
+	  </li>
+	</verbs>
+  </ThingDef>
   <ThingDef ParentName="BaseBullet">
     <defName>PsychicBluejayProjectile</defName>
     <label>psychic attack rush</label>
@@ -102,7 +129,7 @@
       <!-- damage amount is the damage def default -->
       <speed>41</speed>
       <explosionRadius>2.9</explosionRadius>
-	  <damageAmountBase>30</damageAmountBase>
+	  <damageAmountBase>60</damageAmountBase>
 	  <stoppingPower>0.5</stoppingPower>
 	  <flyOverhead>true</flyOverhead>
       <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
@@ -113,6 +140,39 @@
     </projectile>
   </ThingDef>
   <!--hornet-->
+  <ThingDef ParentName="BaseWeaponTurret">
+	<defName>HVT_HornetStinger</defName>
+	<label>neural heat blast</label>
+	<description>Launches an energy orb that explodes on impact. Requires at least 1 neural heat. Range scales with psychic sensitivity.</description>
+	<tradeability>None</tradeability>
+	<destroyOnDrop>true</destroyOnDrop>
+	<graphicData>
+	  <texPath>Things/Ethereal/Tornado</texPath>
+	  <graphicClass>Graphic_Single</graphicClass>
+	</graphicData>
+	<statBases>
+	  <Mass>2.6</Mass>
+	  <AccuracyTouch>0.9</AccuracyTouch>
+	  <AccuracyShort>0.8</AccuracyShort>
+	  <AccuracyMedium>0.7</AccuracyMedium>
+	  <AccuracyLong>0.6</AccuracyLong>
+	</statBases>
+	<verbs>
+	  <li>
+		<verbClass>HautsTraitsRoyalty.Verb_Shoot_NeuralHeatAmmo</verbClass>
+		<defaultProjectile>HVT_PsychicHornetProjectile</defaultProjectile>
+		<forcedMissRadius>0.01</forcedMissRadius>
+		<defaultCooldownTime>1</defaultCooldownTime>
+		<range>10</range>
+		<burstShotCount>1</burstShotCount>
+		<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+		<muzzleFlashScale>2</muzzleFlashScale>
+		<soundCast>Shot_ChargeRifle</soundCast>
+		<soundCastTail>GunTail_Medium</soundCastTail>
+		<commandIcon>PsychicTraits/Attacks/HVT_PkSting</commandIcon>
+	  </li>
+	</verbs>
+  </ThingDef>
   <ThingDef ParentName="BaseBullet">
     <defName>HVT_PsychicHornetProjectile</defName>
     <label>psychic blast projectile</label>
@@ -135,13 +195,13 @@
       <damageDef>Hauts_PsychicBlast</damageDef>
       <explosionRadius>1.9</explosionRadius>
       <explosionDelay>10</explosionDelay>
-      <damageAmountBase>4</damageAmountBase>
+      <damageAmountBase>6</damageAmountBase>
     </projectile>
   </ThingDef>
   <!--yellowjacket-->
   <ThingDef ParentName="BaseBullet">
     <defName>HVT_PsychicYellowjacketProjectile</defName>
-    <label>psychic bolt projectile</label>
+    <label>psychic barb projectile</label>
 	<graphicData>
 	  <graphicClass>Graphic_Single</graphicClass>
 	  <texPath>Things/Projectile/ChargeLanceShot</texPath>
@@ -165,7 +225,7 @@
   </ThingDef>
   <DamageDef Name="PsychicBolt">
     <defName>Hauts_PsychicBolt</defName>
-    <label>psychic bolt</label>
+    <label>psychic barb</label>
     <workerClass>DamageWorker_AddInjury</workerClass>
     <externalViolence>true</externalViolence>
     <deathMessage>{0} has been dynakinetically ravaged to death.</deathMessage>
@@ -189,9 +249,40 @@
 	</modExtensions>
   </DamageDef>
   <!--ziz-->
+  <ThingDef ParentName="BaseWeaponTurret">
+	<defName>HVT_ZizBlaster</defName>
+	<label>erasure blast</label>
+	<description>Launches a series of energy orbs which unravel space around themselves on impact.</description>
+	<tradeability>None</tradeability>
+	<destroyOnDrop>true</destroyOnDrop>
+	<graphicData>
+	  <texPath>Things/Ethereal/Tornado</texPath>
+	  <graphicClass>Graphic_Single</graphicClass>
+	</graphicData>
+	<statBases>
+	  <Mass>2.6</Mass>
+	  <AccuracyTouch>0.9</AccuracyTouch>
+	  <AccuracyShort>0.8</AccuracyShort>
+	  <AccuracyMedium>0.7</AccuracyMedium>
+	  <AccuracyLong>0.6</AccuracyLong>
+	</statBases>
+	<verbs>
+	  <li>
+		<verbClass>Verb_Shoot</verbClass>
+		<defaultProjectile>HVT_ZizBlastProjectile</defaultProjectile>
+		<forcedMissRadius>0.01</forcedMissRadius>
+		<defaultCooldownTime>0.2</defaultCooldownTime>
+		<range>28</range>
+		<burstShotCount>4</burstShotCount>
+		<ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+		<muzzleFlashScale>2</muzzleFlashScale>
+		<commandIcon>PsychicTraits/Attacks/HVT_PkSting</commandIcon>
+	  </li>
+	</verbs>
+  </ThingDef>
   <ThingDef ParentName="BaseBullet">
     <defName>HVT_ZizBlastProjectile</defName>
-    <label>pulverization blast projectile</label>
+    <label>erasure blast projectile</label>
 	<graphicData>
 	  <graphicClass>Graphic_Single</graphicClass>
 	  <texPath>Things/Mote/PsycastCast</texPath>

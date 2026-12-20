@@ -55,6 +55,7 @@
   <ThingDef ParentName="BaseBulletCE" MayRequire="Ludeon.RimWorld.Royalty">
     <defName>HVT_PsychicHornetProjectile_CE</defName>
     <label>psychic blast projectile</label>
+	<thingClass>CombatExtended.ProjectileCE_Explosive</thingClass>
 	<graphicData>
 	  <graphicClass>Graphic_Single</graphicClass>
 	  <texPath>Things/Projectile/ChargeLanceShot</texPath>
@@ -71,12 +72,13 @@
 	<projectile Class="CombatExtended.ProjectilePropertiesCE">
 		<damageDef>Hauts_PsychicBlast</damageDef>
 		<speed>120</speed>
-		<damageAmountBase>4</damageAmountBase>
+		<damageAmountBase>6</damageAmountBase>
 		<dropsCasings>false</dropsCasings>
 		<explosionRadius>1.9</explosionRadius>
 		<explosionDelay>10</explosionDelay>
 		<armorPenetrationSharp>6.5</armorPenetrationSharp>
 		<armorPenetrationBlunt>39.36</armorPenetrationBlunt>
+		<applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
 	</projectile>
   </ThingDef>
   

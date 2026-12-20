@@ -1,7 +1,6 @@
 ﻿using HarmonyLib;
 using HautsFramework;
-using MVCF.Comps;
-using MVCF.VerbComps;
+using HautsTraits;
 using RimWorld;
 using RimWorld.Planet;
 using System.Reflection;
@@ -144,40 +143,27 @@ namespace HautsTraitsRoyalty
         private Material headMaterial;
     }
     //when the Bluejay MVCF turret fires, it grants the Bluejay the mote-having hediff (or just increases its duration). It also throws text, if specified (ORA in this case).
-    public class VerbCompProperties_StandPower : VerbCompProperties
+    public class Verb_MeleeShot_Bluejay : Verb_MeleeShot
     {
-        public HediffDef hediff;
-        public string text;
-    }
-    public class VerbComp_StandPower : VerbComp
-    {
-        public VerbCompProperties_StandPower Props
+        protected override bool TryCastShot()
         {
-            get
+            Pawn p = this.CasterPawn;
+            if (p != null)
             {
-                return this.props as VerbCompProperties_StandPower;
-            }
-        }
-        public override void Notify_ShotFired()
-        {
-            base.Notify_ShotFired();
-            if (this.parent.Manager != null && this.parent.Manager.Pawn != null)
-            {
-                if (!this.parent.Manager.Pawn.health.hediffSet.HasHediff(this.Props.hediff))
+                if (!p.health.hediffSet.HasHediff(HVTDefOf.HVT_BluejayVisualFeedback))
                 {
-                    Hediff hediff = HediffMaker.MakeHediff(this.Props.hediff, this.parent.Manager.Pawn, null);
-                    this.parent.Manager.Pawn.health.AddHediff(hediff);
+                    Hediff hediff = HediffMaker.MakeHediff(HVTDefOf.HVT_BluejayVisualFeedback, p, null);
+                    p.health.AddHediff(hediff);
+                } else {
+                    p.health.hediffSet.GetFirstHediffOfDef(HVTDefOf.HVT_BluejayVisualFeedback).Severity = HVTDefOf.HVT_BluejayVisualFeedback.maxSeverity;
                 }
-                else
+                if (HVTDefOf.HVT_BluejayVisualFeedback.labelNoun != null)
                 {
-                    this.parent.Manager.Pawn.health.hediffSet.GetFirstHediffOfDef(this.Props.hediff).Severity = this.Props.hediff.maxSeverity;
-                }
-                if (this.Props.text != null)
-                {
-                    Vector3 loc = new Vector3((float)this.parent.Manager.Pawn.PositionHeld.x + 1f, (float)this.parent.Manager.Pawn.PositionHeld.y, (float)this.parent.Manager.Pawn.PositionHeld.z + 1f);
-                    MoteMaker.ThrowText(loc, this.parent.Manager.Pawn.MapHeld, this.Props.text, Color.white, -1f);
+                    Vector3 loc = new Vector3((float)p.PositionHeld.x + 1f, (float)p.PositionHeld.y, (float)p.PositionHeld.z + 1f);
+                    MoteMaker.ThrowText(loc, p.MapHeld, HVTDefOf.HVT_BluejayVisualFeedback.labelNoun, Color.white, -1f);
                 }
             }
+            return base.TryCastShot();
         }
     }
     /*Psychic Diaboli generate an explosion of explosionDmg explosionType (fire) every explosionPeriodicity ticks if a hostile pawn is within explosionRadius cells. If also a Pyromaniac, this has a predictable effect on mood.
@@ -242,44 +228,37 @@ namespace HautsTraitsRoyalty
     }
     /*Hornets have an invisible, controllable, independently-firing MVCF turret. This makes its range scale with both psychic sensitivity and verb range factor
      * It consumes 0.5 neural heat with each shot, and cannot fire if the pawn has less than 1 neural heat remaining.*/
-    public class Hediff_HornetSting : HediffWithComps
+    public class Verb_AbilityShoot_PsySensRange : Verb_AbilityShoot
     {
-        public override void PostAdd(DamageInfo? dinfo)
+        public override float EffectiveRange
         {
-            base.PostAdd(dinfo);
-            HediffComp_ExtendedVerbGiver evg = this.TryGetComp<HediffComp_ExtendedVerbGiver>();
-            if (evg != null)
+            get
             {
-                this.baseRange = evg.VerbTracker.PrimaryVerb.verbProps.range;
-            }
-        }
-        public override void PostTickInterval(int delta)
-        {
-            base.PostTickInterval(delta);
-            HediffComp_ExtendedVerbGiver evg = this.TryGetComp<HediffComp_ExtendedVerbGiver>();
-            if (evg != null && this.pawn.IsHashIntervalTick(15))
-            {
-                Verb verb = evg.VerbTracker.PrimaryVerb;
-                Type type = verb.verbProps.GetType();
-                VerbProperties verbPropsCopy = Activator.CreateInstance(type) as VerbProperties;
-                foreach (FieldInfo fieldInfo in type.GetFields())
+                float result = base.EffectiveRange;
+                Pawn p = this.CasterPawn;
+                if (p != null)
                 {
-                    try
-                    {
-                        FieldInfo field = type.GetField(fieldInfo.Name);
-                        field.SetValue(verbPropsCopy, fieldInfo.GetValue(verb.verbProps));
-                    }
-                    catch { }
+                    result *= p.GetStatValue(StatDefOf.PsychicSensitivity);
                 }
-                Traverse traverse = Traverse.Create(verbPropsCopy).Field("range");
-                traverse.SetValue(Math.Max(this.baseRange, this.baseRange * this.pawn.GetStatValue(StatDefOf.PsychicSensitivity) * this.pawn.GetStatValue(VEFDefOf.VEF_VerbRangeFactor)));
-                verb.verbProps = verbPropsCopy;
+                return result;
             }
         }
-        private float baseRange = 0;
     }
     public class Verb_Shoot_NeuralHeatAmmo : Verb_Shoot
     {
+        public override float EffectiveRange
+        {
+            get
+            {
+                float result = base.EffectiveRange;
+                Pawn p = this.CasterPawn;
+                if (p != null)
+                {
+                    result *= p.GetStatValue(StatDefOf.PsychicSensitivity);
+                }
+                return result;
+            }
+        }
         public override bool Available()
         {
             if (this.CasterIsPawn && this.CasterPawn.psychicEntropy.EntropyValue < 1f)

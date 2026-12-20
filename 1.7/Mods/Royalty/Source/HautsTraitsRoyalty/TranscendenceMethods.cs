@@ -77,7 +77,7 @@ namespace HautsTraitsRoyalty
         }
         private bool justResurrected;
     }
-    //controls the psyfocus spent transcendence condition, and is also responsible for sending the Revelation message
+    //controls the psyfocus spent transcendence condition, and is also responsible for sending the Revelation message. preventsTransingStrings exists so that I can XMLily stop Cooler Psycasts Duplicate spam to get all the hints in a short timeframe, which would have been a fine exploit except someone publicized it on Steam lol
     public class HediffCompProperties_Transcendenceinator : HediffCompProperties_PsyfocusSpentTracker
     {
         public HediffCompProperties_Transcendenceinator()
@@ -87,6 +87,7 @@ namespace HautsTraitsRoyalty
         public int ticksToReset;
         public List<string> aboutTransingStrings;
         public List<string> aboutTransingStringsMonolithRequired;
+        public List<HediffDef> preventsTransingStrings;
     }
     public class HediffComp_Transcendenceinator : HediffComp_PsyfocusSpentTracker
     {
@@ -116,10 +117,24 @@ namespace HautsTraitsRoyalty
             base.UpdatePsyfocusExpenditure(offset);
             this.StartNewTimer();
         }
+        public bool OtherRequirementsToSendTransClue()
+        {
+            if (!this.Props.preventsTransingStrings.NullOrEmpty())
+            {
+                foreach (HediffDef h in this.Props.preventsTransingStrings)
+                {
+                    if (this.Pawn.health.hediffSet.HasHediff(h))
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
         public override void CompPostTickInterval(ref float severityAdjustment, int delta)
         {
             base.CompPostTickInterval(ref severityAdjustment, delta);
-            if (this.Pawn.IsHashIntervalTick(180, delta) && !this.hasSentTransClueMessage && HVT_Mod.settings.enableTranscendenceHints && this.Pawn.Faction != null && this.Pawn.Faction == Faction.OfPlayerSilentFail && this.Pawn.story != null && !PsychicTraitAndGeneCheckUtility.IsTranscendent(this.Pawn))
+            if (this.Pawn.IsHashIntervalTick(180, delta) && !this.hasSentTransClueMessage && HVT_Mod.settings.enableTranscendenceHints && this.Pawn.Faction != null && this.Pawn.Faction == Faction.OfPlayerSilentFail && this.Pawn.story != null && !PsychicTraitAndGeneCheckUtility.IsTranscendent(this.Pawn) && this.OtherRequirementsToSendTransClue())
             {
                 if (PsychicTraitAndGeneCheckUtility.IsTranscendent(this.Pawn))
                 {

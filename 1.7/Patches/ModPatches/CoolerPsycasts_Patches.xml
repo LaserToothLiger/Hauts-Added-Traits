@@ -20,6 +20,29 @@
 						</value>
 					</match>
 				</li>
+				<!--woke, non-trans pawns produced via Duplicate will not provide hints-->
+				<li Class="PatchOperationFindMod">
+					<mods>
+						<li>Combat Extended</li>
+					</mods>
+					<nomatch Class="PatchOperationConditional">
+						<xpath>/Defs/HediffDef[defName="HVT_AwakenedDeathTracker"]/comps/li[@Class="HautsTraitsRoyalty.HediffCompProperties_Transcendenceinator"]/preventsTransingStrings</xpath>
+						<match Class="PatchOperationAdd">
+							<xpath>/Defs/HediffDef[defName="HVT_AwakenedDeathTracker"]/comps/li[@Class="HautsTraitsRoyalty.HediffCompProperties_Transcendenceinator"]/preventsTransingStrings</xpath>
+							<value>
+								<li MayRequire="metalocif.coolerpsycasts,Ludeon.RimWorld.Anomaly">CoolPsycasts_DuplicateHD</li>
+							</value>
+						</match>
+						<nomatch Class="PatchOperationAdd">
+							<xpath>/Defs/HediffDef[defName="HVT_AwakenedDeathTracker"]/comps/li[@Class="HautsTraitsRoyalty.HediffCompProperties_Transcendenceinator"]</xpath>
+							<value>
+								<preventsTransingStrings>
+								  <li MayRequire="metalocif.coolerpsycasts,Ludeon.RimWorld.Anomaly">CoolPsycasts_DuplicateHD</li>
+								</preventsTransingStrings>
+							</value>
+						</nomatch>
+					</nomatch>
+				</li>
 				<!--some abilities can't affect awakened psychics-->
 				<li Class="PatchOperationAdd">
 					<xpath>/Defs/AbilityDef[defName="CoolPsycasts_PsychicFeedback"]/comps</xpath>
